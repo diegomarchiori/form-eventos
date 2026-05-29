@@ -1,0 +1,124 @@
+Transportar dados entre páginas XAML com BidingContext
+
+A propriedade BindingContext de uma ContentPage no XAML é fundamental para a vinculação de dados
+entre a interface de usuário e o código do aplicativo. Ela permite associar um objeto de dados (geralmente
+uma model) à página, o que facilita a exibição de dados na interface e a reação a mudanças nos dados
+automaticamente. Quando definimos o BindingContext de uma ContentPage, todos os controles na página
+podem se vincular a propriedades do objeto definido como contexto de dados. Essa associação é feita por
+Transportar dados entre páginas XAML com BidingContext
+6
+Desenvolvimento Mobile
+meio de bindings, que ligam diretamente as propriedades dos elementos da interface gráfica às propriedades
+do contexto de dados, proporcionando uma comunicação eficiente e simplificada.
+É comum definir o BindingContext no arquivo de código back-end da página (arquivo .xaml.cs). Isso permite
+flexibilidade para instanciar e configurar o contexto de dados de forma programática. Veja um exemplo:
+public partial class MainPage : ContentPage
+{
+ public MainPage()
+ {
+ InitializeComponent();
+ // Define um contexto de dados com um objeto simples
+ BindingContext = new Pessoa
+ {
+ Nome = "Maria",
+ Idade = 25
+ };
+ }
+}
+public class Pessoa
+{
+ public string Nome { get; set; }
+ public int Idade { get; set; }
+}
+No arquivo XAML, podemos referir às propriedades de Pessoa:
+<Label Text="{Binding Nome}" />
+<Label Text="{Binding Idade}" />
+
+BidingConterxt e StringFormat no XAML
+
+Conforme já vimos anteriormente, no XAML o Binding (vinculação) é uma maneira de conectar as
+propriedades da interface de usuário a dados no BindingContext.
+A funcionalidade de StringFormat é um recurso poderoso para formatação de Bindings, permitindo que exiba
+os dados em um formato específico na interface, sem precisar modificar os dados em si.
+Quando fazemos um Binding, indica para o XAML para buscar o valor de PropertyName no BindingContext
+da página ou do elemento em questão. Veja um exemplo onde temos uma propriedade Name em uma model
+e deseja exibir em um Label:
+<Label Text="{Binding Name}" />
+No exemplo apresentado, o Label exibirá o valor de Name, desde que a model tenha uma propriedade
+BidingConterxt e StringFormat no XAML
+7
+Desenvolvimento Mobile
+chamada Name, caso contrário gerará um erro de associação do XAML.
+O StringFormat permite a personalização de como os dados são exibidos. Isso é particularmente útil para
+formatação de números, datas ou strings, adicionando prefixos, sufixos ou organizando o texto em um
+formato específico.
+A sintaxe do StringFormat usa um marcador {0}, onde o valor do binding será inserido:
+<Label Text="{Binding Age, StringFormat='Idade: {0} anos'}" />
+Neste exemplo, se Age for 25, o Label exibirá Idade: 25 anos. Agora, caso queira exibir um preço formatado
+como moeda:
+<Label Text="{Binding Price, StringFormat='Preço: {0:C}'}" />
+O {0:C} formatará o valor como moeda, respeitando as configurações de cultura do dispositivo. Se Price for 15.5,
+isso exibirá Preço: R$ 15,50.
+Para datas, o StringFormat permite a utilização de diversos padrões de formatação, como por exemplo:
+<Label Text="{Binding Date, StringFormat='Data: {0:dd/MM/yyyy}'}" />
+Esse código exibirá a data no formato "dia/mês/ano". Se Date for 2024-01-01, o Label exibirá Data: 01/01/2024.
+Em C#, a manipulação de datas pode ser feita com a classe DateTime e com a estrutura TimeSpan. Essas
+estruturas permitem realizar cálculos como adicionar, subtrair datas e calcular períodos de dias ou outras
+unidades de tempo entre duas datas.
+O DateTime possui métodos específicos para adicionar dias, meses, anos, horas, minutos, segundos, e
+milissegundos a uma data. Esses métodos são úteis para operações de agendamento ou para calcular uma
+data futura, no AppHotel foi utilizado para o cálculo da estadia. Para adicionar dias a uma data, podemos
+utilizar o método AddDays:
+Para a formatação correta, deve-se levar em consideração:
+✓ Cultura Padrão: O StringFormat respeita a cultura padrão do dispositivo, o que
+significa que formatações de datas, moedas e números serão exibidas de acordo
+com as configurações regionais do dispositivo.
+✓ Personalização com Culture: Se precisar definir uma cultura específica para o
+formato, isso deve ser feito programaticamente.
+✓ Versatilidade: O StringFormat é particularmente útil em casos onde é preciso
+formatação personalizada sem escrever código adicional ou converter
+manualmente os valores no code-behind.
+
+Calcular datas em C#
+
+Em C#, a manipulação de datas pode ser feita com a classe DateTime e com a estrutura TimeSpan. Essas
+estruturas permitem realizar cálculos como adicionar, subtrair datas e calcular períodos de dias ou outras
+unidades de tempo entre duas datas.
+O DateTime possui métodos específicos para adicionar dias, meses, anos, horas, minutos, segundos, e
+milissegundos a uma data. Esses métodos são úteis para operações de agendamento ou para calcular uma
+data futura, no AppHotel foi utilizado para o cálculo da estadia. Para adicionar dias a uma data, podemos
+utilizar o método AddDays:
+Para a formatação correta, deve-se levar em consideração:
+✓ Cultura Padrão: O StringFormat respeita a cultura padrão do dispositivo, o que
+significa que formatações de datas, moedas e números serão exibidas de acordo
+com as configurações regionais do dispositivo.
+✓ Personalização com Culture: Se precisar definir uma cultura específica para o
+formato, isso deve ser feito programaticamente.
+✓ Versatilidade: O StringFormat é particularmente útil em casos onde é preciso
+formatação personalizada sem escrever código adicional ou converter
+manualmente os valores no code-behind.
+Calcular datas em C#
+8
+Desenvolvimento Mobile
+DateTime hoje = DateTime.Now;
+DateTime daquiCincoDias = hoje.AddDays(5);
+Console.WriteLine($"Hoje: {hoje}");
+Console.WriteLine($"Daqui a 5 dias: {daquiCincoDias}");
+Outros métodos de adição incluem:
+✓ AddMonths(int meses): Adiciona meses à data.
+✓ AddYears(int anos): Adiciona anos à data.
+✓ AddHours(int horas): Adiciona horas à data.
+✓ AddMinutes(int minutos): Adiciona minutos à data.
+✓ AddSeconds(int segundos): Adiciona segundos à data.
+✓ AddMilliseconds(int milissegundos): Adiciona milissegundos à data.
+No caso do AppHotel, é necessário saber a diferença entre duas datas, a operação de subtração entre objetos
+DateTime resulta em um objeto TimeSpan. O TimeSpan representa o intervalo de tempo e pode ser convertido
+em dias, horas, minutos, entre outros.
+DateTime dataInicio = new DateTime(2024, 11, 1);
+DateTime dataFim = new DateTime(2024, 11, 10);
+TimeSpan diferenca = dataFim - dataInicio;
+Console.WriteLine($"Dias de diferença: {diferenca.Days}");
+Console.WriteLine($"Horas de diferença: {diferenca.TotalHours}");
+Console.WriteLine($"Minutos de diferença: {diferenca.TotalMinutes}");
+Para obter especificamente a diferença em dias entre duas datas, podemos usar a propriedade Days de
+TimeSpan, como mostrado anteriormente.

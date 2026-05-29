@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:form_eventos.Models"
+             x:Class="form_eventos.MainPage"
+             x:DataType="models:Evento"
+             Title="Cadastro de Evento"
+             BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#111827}">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15" MaximumWidthRequest="500" HorizontalOptions="Center">
+            
+            <Label Text="Cadastro de Evento" 
+                   FontSize="28" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   TextColor="{AppThemeBinding Light=#4F46E5, Dark=#818CF8}"
+                   Margin="0,0,0,10" />
+
+            <Border StrokeThickness="0" 
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1F2937}"
+                    StrokeShape="RoundRectangle 12" 
+                    Padding="20" 
+                    Margin="0,0,0,10">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.1"/>
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="15">
+                    
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Nome do Evento" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#374151, Dark=#E5E7EB}" />
+                        <Entry Text="{Binding Nome}" Placeholder="Ex: Churrasco da Firma" MaxLength="100" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                        <VerticalStackLayout Grid.Column="0" Spacing="5">
+                            <Label Text="Data de Início" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#374151, Dark=#E5E7EB}" />
+                            <DatePicker Date="{Binding DataInicio}" Format="dd/MM/yyyy" />
+                        </VerticalStackLayout>
+                        
+                        <VerticalStackLayout Grid.Column="1" Spacing="5">
+                            <Label Text="Data de Término" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#374151, Dark=#E5E7EB}" />
+                            <DatePicker Date="{Binding DataTermino}" Format="dd/MM/yyyy" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Número de Participantes" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#374151, Dark=#E5E7EB}" />
+                        <Entry Text="{Binding NumeroParticipantes}" Placeholder="Ex: 50" Keyboard="Numeric" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Local do Evento" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#374151, Dark=#E5E7EB}" />
+                        <Entry Text="{Binding Local}" Placeholder="Ex: Chácara do Zé" MaxLength="150" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Custo por Participante (R$)" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#374151, Dark=#E5E7EB}" />
+                        <Entry Text="{Binding CustoParticipante}" Placeholder="Ex: 100,00" Keyboard="Numeric" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Concluir" 
+                    Clicked="OnConcluirClicked" 
+                    HeightRequest="50" 
+                    CornerRadius="8" 
+                    BackgroundColor="{AppThemeBinding Light=#4F46E5, Dark=#6366F1}"
+                    TextColor="White"
+                    FontAttributes="Bold" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
